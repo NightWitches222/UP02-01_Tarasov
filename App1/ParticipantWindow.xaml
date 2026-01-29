@@ -1,0 +1,331 @@
+<Window x:Class="App1.ParticipantWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Участник" Height="700" Width="1100"
+        Icon="Assets/icon.ico"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized">
+    <Window.Resources>
+        <Style x:Key="RoundedButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#7E8AA3" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource SecondaryBackground}" />
+            <Setter Property="Foreground" Value="#1F1F1F" />
+        </Style>
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#3B3B3B" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="White" Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Кабинет участника" FontSize="26" FontWeight="Bold" />
+                    <TextBlock Text="Ваши активности, оценки и участие в мероприятиях"
+                               FontSize="12" Foreground="#4B4B4B" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Мероприятия" Width="150" Height="34" Margin="0,0,8,0"
+                            Style="{StaticResource SecondaryButtonStyle}" Click="EventsButton_Click" />
+                    <Button Content="Профиль" Width="140" Height="34" Margin="0,0,8,0"
+                            Style="{StaticResource SecondaryButtonStyle}" Click="ProfileButton_Click" />
+                    <Button Content="Выход" Width="140" Height="34"
+                            Style="{StaticResource PrimaryButtonStyle}" Click="LogoutButton_Click" />
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="1" Background="{StaticResource SecondaryBackground}" CornerRadius="16"
+                    Padding="16" Margin="0,16,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="90" Height="90" CornerRadius="45" Background="White"
+                            BorderBrush="#D0D0D0" BorderThickness="1" ClipToBounds="True">
+                        <Image x:Name="AvatarImage" Stretch="UniformToFill" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="ParticipantNameTextBlock" FontSize="18" FontWeight="Bold" />
+                        <TextBlock Text="Участник мероприятий" FontSize="12" Foreground="#4B4B4B" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="White" BorderBrush="#D0D0D0" BorderThickness="1"
+                                CornerRadius="12" Padding="12,6" Margin="0,0,12,0">
+                            <TextBlock x:Name="TotalActivitiesText" FontSize="12" FontWeight="SemiBold" />
+                        </Border>
+                        <Border Background="White" BorderBrush="#D0D0D0" BorderThickness="1"
+                                CornerRadius="12" Padding="12,6">
+                            <TextBlock x:Name="AverageScoreText" FontSize="12" FontWeight="SemiBold" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2" Background="{StaticResource SecondaryBackground}" CornerRadius="16"
+                    Padding="16" Margin="0,16,0,0">
+                <WrapPanel>
+                    <StackPanel Margin="0,0,16,0" Width="220">
+                        <TextBlock Text="Поиск" Style="{StaticResource FieldLabelStyle}" />
+                        <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                            <TextBox x:Name="SearchTextBox" BorderThickness="0" Background="Transparent"
+                                     Margin="0" Padding="6,0" VerticalContentAlignment="Center"
+                                     TextChanged="Filter_Changed" />
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,16,0" Width="240">
+                        <TextBlock Text="Мероприятие" Style="{StaticResource FieldLabelStyle}" />
+                        <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                            <ComboBox x:Name="EventFilterComboBox" BorderThickness="0" Background="Transparent"
+                                      Margin="0" Padding="4,0" VerticalContentAlignment="Center"
+                                      SelectionChanged="Filter_Changed" />
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,16,0" Width="180">
+                        <TextBlock Text="Дата от" Style="{StaticResource FieldLabelStyle}" />
+                        <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                            <DatePicker x:Name="StartDateFilterPicker" BorderThickness="0" Background="Transparent"
+                                        Margin="0" SelectedDateChanged="Filter_Changed" />
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,16,0" Width="180">
+                        <TextBlock Text="Дата до" Style="{StaticResource FieldLabelStyle}" />
+                        <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                            <DatePicker x:Name="EndDateFilterPicker" BorderThickness="0" Background="Transparent"
+                                        Margin="0" SelectedDateChanged="Filter_Changed" />
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,16,0" Width="200">
+                        <TextBlock Text="Сортировка" Style="{StaticResource FieldLabelStyle}" />
+                        <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                            <ComboBox x:Name="SortComboBox" BorderThickness="0" Background="Transparent"
+                                      Margin="0" Padding="4,0" VerticalContentAlignment="Center"
+                                      SelectionChanged="Filter_Changed">
+                                <ComboBoxItem Content="По времени (возр.)" Tag="StartAsc" />
+                                <ComboBoxItem Content="По времени (убыв.)" Tag="StartDesc" />
+                                <ComboBoxItem Content="По оценке (возр.)" Tag="ScoreAsc" />
+                                <ComboBoxItem Content="По оценке (убыв.)" Tag="ScoreDesc" />
+                            </ComboBox>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel VerticalAlignment="Bottom">
+                        <Button Content="Сбросить" Width="140" Height="32" Margin="0,20,0,0"
+                                Style="{StaticResource SecondaryButtonStyle}" Click="ResetFiltersButton_Click" />
+                    </StackPanel>
+                </WrapPanel>
+            </Border>
+
+            <Border Grid.Row="3" Background="White" BorderBrush="{StaticResource SecondaryBackground}"
+                    BorderThickness="1" CornerRadius="16" Padding="16" Margin="0,16,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2.2*" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+
+                    <ListView x:Name="ActivitiesList" Grid.Column="0" BorderThickness="0" Background="Transparent"
+                              HorizontalContentAlignment="Stretch"
+                              ScrollViewer.VerticalScrollBarVisibility="Auto"
+                              SelectionChanged="ActivitiesList_SelectionChanged">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="0,0,0,12" />
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border x:Name="CardBorder" Background="White" BorderBrush="#E0E0E0" BorderThickness="1"
+                                        CornerRadius="12" Padding="14">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="220" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding ActivityName}" FontSize="15" FontWeight="Bold" />
+                                            <TextBlock Text="{Binding EventName}" FontSize="12" Foreground="#4B4B4B"
+                                                       Margin="0,4,0,0" TextWrapping="Wrap" />
+                                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                                <Border Background="{StaticResource SecondaryBackground}" CornerRadius="10"
+                                                        Padding="8,2" Margin="0,0,8,0">
+                                                    <TextBlock Text="{Binding StartDateTime, StringFormat=dd.MM.yyyy}" FontSize="11" />
+                                                </Border>
+                                                <Border Background="{StaticResource SecondaryBackground}" CornerRadius="10" Padding="8,2">
+                                                    <TextBlock Text="{Binding StartDateTime, StringFormat=HH:mm}" FontSize="11" />
+                                                </Border>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <TextBlock Text="Оценка" FontSize="11" Foreground="#4B4B4B"
+                                                       HorizontalAlignment="Right" />
+                                            <Border x:Name="ScoreBadge" CornerRadius="12" Padding="10,4" Margin="0,6,0,0"
+                                                    Background="{StaticResource AccentBrush}">
+                                                <TextBlock x:Name="ScoreText" Text="{Binding Score, TargetNullValue=—}"
+                                                           FontSize="12" FontWeight="Bold" Foreground="White" />
+                                            </Border>
+                                            <Button Content="Подробнее" Width="140" Height="32" Margin="0,10,0,0"
+                                                    Style="{StaticResource PrimaryButtonStyle}" Tag="{Binding EventId}"
+                                                    Click="OpenEventButton_Click" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Score}" Value="{x:Null}">
+                                        <Setter TargetName="ScoreBadge" Property="Background" Value="{StaticResource SecondaryBackground}" />
+                                        <Setter TargetName="ScoreText" Property="Foreground" Value="#4B4B4B" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ListViewItem}, Path=IsSelected}" Value="True">
+                                        <Setter TargetName="CardBorder" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                        <Setter TargetName="CardBorder" Property="Background" Value="#F4FBFB" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <Border Grid.Column="1" Background="White" BorderBrush="{StaticResource SecondaryBackground}"
+                            BorderThickness="1" CornerRadius="12" Padding="12" Margin="16,0,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Border Background="{StaticResource SecondaryBackground}" CornerRadius="10" Padding="10">
+                                <StackPanel>
+                                    <TextBlock Text="Группа активности" FontSize="14" FontWeight="Bold" />
+                                    <TextBlock x:Name="GroupActivityNameTextBlock" FontSize="11" Foreground="#4B4B4B"
+                                               Margin="0,4,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <ListView x:Name="GroupMembersList" Grid.Row="1" BorderThickness="0" Background="Transparent"
+                                      ScrollViewer.VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                                <ListView.ItemContainerStyle>
+                                    <Style TargetType="ListViewItem">
+                                        <Setter Property="Padding" Value="0" />
+                                        <Setter Property="Margin" Value="0,0,0,8" />
+                                        <Setter Property="Background" Value="Transparent" />
+                                        <Setter Property="BorderThickness" Value="0" />
+                                        <Setter Property="Focusable" Value="False" />
+                                    </Style>
+                                </ListView.ItemContainerStyle>
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border x:Name="MemberCard" Background="White" BorderBrush="#E0E0E0"
+                                                BorderThickness="1" CornerRadius="10" Padding="8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border Width="36" Height="36" CornerRadius="18"
+                                                        Background="#E7F1F0" BorderBrush="#D0D0D0" BorderThickness="1">
+                                                    <TextBlock Text="{Binding Initials}" FontWeight="Bold"
+                                                               VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                                </Border>
+                                                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                                    <TextBlock Text="{Binding FullName}" FontSize="12" FontWeight="SemiBold"
+                                                               TextWrapping="Wrap" />
+                                                    <TextBlock Text="Участник" FontSize="10" Foreground="#4B4B4B" />
+                                                </StackPanel>
+                                                <Border x:Name="MemberScoreBadge" Grid.Column="2" CornerRadius="10"
+                                                        Padding="8,2" Background="{StaticResource AccentBrush}"
+                                                        VerticalAlignment="Center">
+                                                    <TextBlock x:Name="MemberScoreText" Text="{Binding Score, TargetNullValue=—}"
+                                                               Foreground="White" FontSize="11" FontWeight="Bold" />
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding Score}" Value="{x:Null}">
+                                                <Setter TargetName="MemberScoreBadge" Property="Background" Value="White" />
+                                                <Setter TargetName="MemberScoreBadge" Property="BorderBrush" Value="#D0D0D0" />
+                                                <Setter TargetName="MemberScoreBadge" Property="BorderThickness" Value="1" />
+                                                <Setter TargetName="MemberScoreText" Property="Foreground" Value="#4B4B4B" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                                <Setter TargetName="MemberCard" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                                <Setter TargetName="MemberCard" Property="BorderThickness" Value="1.5" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+
+                            <TextBlock x:Name="GroupEmptyTextBlock" Grid.Row="2"
+                                       Text="Выберите активность, чтобы увидеть участников."
+                                       FontSize="11" Foreground="#4B4B4B" TextWrapping="Wrap"
+                                       Margin="0,8,0,0" />
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="EmptyStateBorder" Grid.ColumnSpan="2" Background="White"
+                            BorderBrush="{StaticResource SecondaryBackground}" BorderThickness="1"
+                            CornerRadius="12" Padding="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="Нет активностей" FontSize="16" FontWeight="Bold" TextAlignment="Center" />
+                            <TextBlock Text="Когда вы будете участвовать в мероприятиях, они появятся здесь."
+                                       FontSize="12" Foreground="#4B4B4B" TextAlignment="Center" Margin="0,6,0,0"
+                                       TextWrapping="Wrap" Width="320" />
+                        </StackPanel>
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=ActivitiesList, Path=HasItems}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+                </Grid>
+            </Border>
+    </Grid>
+</Window>

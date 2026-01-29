@@ -1,0 +1,48 @@
+<Application x:Class="App1.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:App1"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Padding" Value="4" />
+        </Style>
+
+        <SolidColorBrush x:Key="SecondaryBackground" Color="#2C3E50" />
+        <SolidColorBrush x:Key="PrimaryBackground" Color="#34495E" />
+        <SolidColorBrush x:Key="TextBrush" Color="#ECF0F1" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#E74C3C" />
+
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Padding" Value="4" />
+        </Style>
+
+        <Style TargetType="Window">
+            <Setter Property="WindowState" Value="Maximized" />
+            <Setter Property="Background" Value="{StaticResource PrimaryBackground}" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="FontFamily" Value="Comic Sans MS" />
+            <Setter Property="FontFamily" Value="CenterScreen" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Padding" Value="8,4" />
+        </Style>
+
+        <Style TargetType="DatePicker">
+            <Setter Property="Margin" Value="4" />
+        </Style>
+
+        <local:PathToImageConverter x:Key="PathToImageConverter" />
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Padding" Value="4" />
+        </Style>
+    </Application.Resources>
+</Application>

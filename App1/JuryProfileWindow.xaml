@@ -1,0 +1,214 @@
+<Window x:Class="App1.JuryProfileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Профиль жюри" Height="740" Width="1100"
+        Icon="Assets/icon.ico"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized">
+    <Window.Resources>
+        <Style x:Key="RoundedButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#7E8AA3" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#3B3B3B" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer Background="#F6F7F9">
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Профиль жюри" FontSize="26" FontWeight="Bold" />
+                    <TextBlock Text="Обновите личные данные и настройки безопасности" FontSize="12" Foreground="#4B4B4B" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Назад" Width="120" Height="34" Style="{StaticResource RoundedButtonStyle}"
+                            Click="BackButton_Click" />
+                    <Button Content="Сохранить" Width="140" Height="34" Margin="8,0,0,0"
+                            Style="{StaticResource RoundedButtonStyle}" Click="SaveButton_Click" />
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.9*" />
+                    <ColumnDefinition Width="1.1*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Background="{StaticResource SecondaryBackground}" CornerRadius="16" Padding="18" Margin="0,0,16,0" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="Профиль" Style="{StaticResource SectionTitleStyle}" />
+                        <Border Background="White" CornerRadius="14" Padding="16">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Width="140" Height="140" CornerRadius="70" Background="#E7F1F0"
+                                        BorderBrush="#D0D0D0" BorderThickness="1" ClipToBounds="True">
+                                    <Image x:Name="PhotoImage" Stretch="UniformToFill" />
+                                </Border>
+                                <TextBlock Text="{Binding ElementName=FullNameTextBox, Path=Text}" FontSize="16" FontWeight="Bold"
+                                           TextAlignment="Center" Margin="0,12,0,0" />
+                                <TextBlock Text="Жюри мероприятий" FontSize="12" Foreground="#4B4B4B"
+                                           TextAlignment="Center" Margin="0,6,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="IdNumber" Style="{StaticResource FieldLabelStyle}" Margin="0,16,0,4" />
+                        <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                            <TextBox x:Name="IdNumberTextBox" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                                     Margin="0" Padding="6,0" VerticalContentAlignment="Center" />
+                        </Border>
+
+                        <TextBlock Text="Фото профиля" Style="{StaticResource FieldLabelStyle}" Margin="0,16,0,6" />
+                        <Button Content="Добавить фото" Height="34" Width="160"
+                                Style="{StaticResource RoundedButtonStyle}" Click="ChoosePhotoButton_Click" />
+                        <TextBlock Text="После выбора можно кадрировать изображение." FontSize="11" Foreground="#6B6B6B" Margin="0,6,0,0" />
+                        <TextBox x:Name="PhotoPathTextBox" Visibility="Collapsed" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Column="1">
+                    <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Основные данные" Style="{StaticResource SectionTitleStyle}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,12">
+                                    <TextBlock Text="ФИО" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                                        <TextBox x:Name="FullNameTextBox" BorderThickness="0" Background="Transparent"
+                                                 Margin="0" Padding="6,0" VerticalContentAlignment="Center" />
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,12">
+                                    <TextBlock Text="Пол" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                                        <ComboBox x:Name="GenderComboBox" BorderThickness="0" Background="Transparent"
+                                                  Margin="0" Padding="4,0" VerticalContentAlignment="Center" />
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,12,0">
+                                    <TextBlock Text="Дата рождения" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                                        <DatePicker x:Name="BirthDatePicker" BorderThickness="0" Background="Transparent"
+                                                    Margin="0" VerticalContentAlignment="Center" />
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.Column="1">
+                                    <TextBlock Text="Страна" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                                        <ComboBox x:Name="CountryComboBox" DisplayMemberPath="NameRu" BorderThickness="0"
+                                                  Background="Transparent" Margin="0" Padding="4,0" VerticalContentAlignment="Center"
+                                                  IsEditable="True" IsTextSearchEnabled="False" StaysOpenOnEdit="True"
+                                                  TextBoxBase.TextChanged="CountryComboBox_TextChanged" />
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Контакты" Style="{StaticResource SectionTitleStyle}" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                    <TextBlock Text="Email" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                                        <TextBox x:Name="EmailTextBox" BorderThickness="0" Background="Transparent"
+                                                 Margin="0" Padding="6,0" VerticalContentAlignment="Center" />
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Телефон" Style="{StaticResource FieldLabelStyle}" />
+                                    <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                                        <TextBox x:Name="PhoneTextBox" BorderThickness="0" Background="Transparent"
+                                                 Margin="0" Padding="6,0" VerticalContentAlignment="Center" />
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="12" Padding="16">
+                        <Expander IsExpanded="False">
+                            <Expander.Header>
+                                <TextBlock Text="Изменить пароль" FontSize="14" FontWeight="Bold" />
+                            </Expander.Header>
+                            <StackPanel Margin="0,10,0,0">
+                                <TextBlock Text="Новый пароль" Style="{StaticResource FieldLabelStyle}" />
+                                <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                                    <Grid>
+                                        <PasswordBox x:Name="NewPasswordBox" BorderThickness="0" Background="Transparent"
+                                                     Margin="0" PasswordChanged="NewPasswordBox_PasswordChanged" />
+                                        <TextBox x:Name="NewPasswordTextBox" Visibility="Collapsed" BorderThickness="0"
+                                                 Background="Transparent" Margin="0" Padding="6,0" VerticalContentAlignment="Center" />
+                                    </Grid>
+                                </Border>
+
+                                <TextBlock Text="Повтор пароля" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <Border CornerRadius="6" BorderBrush="#D0D0D0" BorderThickness="1" Background="White" Height="32">
+                                    <Grid>
+                                        <PasswordBox x:Name="RepeatPasswordBox" BorderThickness="0" Background="Transparent"
+                                                     Margin="0" PasswordChanged="RepeatPasswordBox_PasswordChanged" />
+                                        <TextBox x:Name="RepeatPasswordTextBox" Visibility="Collapsed" BorderThickness="0"
+                                                 Background="Transparent" Margin="0" Padding="6,0" VerticalContentAlignment="Center" />
+                                    </Grid>
+                                </Border>
+
+                                <CheckBox x:Name="ShowPasswordCheckBox" Content="Показать пароль" Margin="0,10,0,0"
+                                          Checked="ShowPasswordCheckBox_Checked" Unchecked="ShowPasswordCheckBox_Checked" />
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</Window>

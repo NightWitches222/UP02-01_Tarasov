@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="22cc7118d2cf4dffadfafb90ff08be79" Name="Diagram1" ZoomLevel="47">
+        <EntityTypeShape EntityType="UP02_ConferenceModel.Account" Width="1.5" PointX="5.25" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_ConferenceModel.Activity" Width="1.5" PointX="12" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_ConferenceModel.ActivityParticipant" Width="1.5" PointX="14.25" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_ConferenceModel.City" Width="1.5" PointX="7.5" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_ConferenceModel.Country" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_ConferenceModel.Direction" Width="1.5" PointX="5.25" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_ConferenceModel.Event" Width="1.5" PointX="9.75" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_ConferenceModel.JuryMember" Width="1.5" PointX="7.5" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_ConferenceModel.Moderator" Width="1.5" PointX="7.5" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_ConferenceModel.Organizer" Width="1.5" PointX="7.5" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_ConferenceModel.Participant" Width="1.5" PointX="7.5" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_ConferenceModel.Person" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP02_ConferenceModel.Role" Width="1.5" PointX="3" PointY="2.625" IsExpanded="true" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Account_Person" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Account_Role" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Jury_Account" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Moderator_Account" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Organizer_Account" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Participant_Account" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Activity_Event" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_ActivityParticipant_Activity" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_ActivityParticipant_Participant" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Event_City" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Person_Country" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Event_Direction" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Jury_Direction" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Moderator_Direction" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Event_Organizer" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.FK_Event_Winner" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.ActivityJury" ManuallyRouted="false" />
+        <AssociationConnector Association="UP02_ConferenceModel.ActivityModerator" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
